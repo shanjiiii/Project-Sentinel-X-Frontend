@@ -1,0 +1,13 @@
+# SENTINEL X — Enterprise AI Autonomous Operations Platform
+# Core Runtime & UI
+streamlit>=1.50.0
+plotly>=5.22.0
+pandas>=2.2.0
+numpy>=1.26.0
+requests>=2.32.0
+
+# Optional WebSocket client for live FastAPI telemetry streaming
+websocket-client>=1.8.0
+
+# Optional PDF generation (a built-in pure-Python PDF fallback is also included)
+fpdf2>=2.7.9

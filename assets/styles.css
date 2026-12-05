@@ -1,0 +1,553 @@
+/* ==========================================================================
+   SENTINEL X — CYBERPUNK ENTERPRISE NEON VISUAL SYSTEM
+   Obsidian Void · Cyber Cyan (#00F0FF) · Plasma Magenta (#FF2E93) · Neon Violet (#9D4EDD)
+   ========================================================================== */
+
+:root {
+    --sx-bg-midnight: #020309;
+    --sx-bg-navy: #070B19;
+    --sx-bg-panel: rgba(8, 13, 28, 0.84);
+    --sx-bg-panel-hover: rgba(12, 19, 40, 0.92);
+    --sx-border: rgba(0, 240, 255, 0.20);
+    --sx-border-strong: rgba(0, 240, 255, 0.52);
+    --sx-cyan: #00F0FF;
+    --sx-magenta: #FF2E93;
+    --sx-blue: #3B82F6;
+    --sx-violet: #9D4EDD;
+    --sx-emerald: #00FF9D;
+    --sx-amber: #FFB800;
+    --sx-red: #FF2A5F;
+    --sx-text: #E6F1FF;
+    --sx-text-muted: #94A3B8;
+    --sx-text-dim: #64748B;
+}
+
+/* Hide Streamlit default multipage nav and chrome */
+[data-testid="stSidebarNav"],
+#MainMenu,
+footer,
+[data-testid="stDecoration"] {
+    display: none !important;
+}
+
+/* Cyberpunk tactical cyber-grid canvas */
+html, body, [data-testid="stAppViewContainer"] {
+    background-color: #020309 !important;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.032) 1px, transparent 1px),
+        radial-gradient(circle at 10% 8%, rgba(0, 240, 255, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(255, 46, 147, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(157, 78, 221, 0.10) 0%, transparent 44%),
+        linear-gradient(180deg, #020309 0%, #050916 55%, #03050D 100%) !important;
+    background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+    color: var(--sx-text) !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 1.4rem !important;
+}
+
+.main .block-container,
+[data-testid="stMainBlockContainer"] {
+    padding-top: 0.7rem !important;
+    padding-bottom: 2.5rem !important;
+    padding-left: 1.7rem !important;
+    padding-right: 1.7rem !important;
+    max-width: 1620px !important;
+}
+
+/* Native bordered containers styled as Cyberpunk HUD Glass Panels */
+[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stVerticalBlock"] > div[style*="border"] {
+    background: var(--sx-bg-panel) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border: 1px solid var(--sx-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(0, 240, 255, 0.08) !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(0, 240, 255, 0.44) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56), 0 0 22px rgba(0, 240, 255, 0.12) !important;
+}
+
+/* Dark Cyberpunk Inputs, Selectboxes & Expanders */
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div {
+    background-color: rgba(6, 10, 22, 0.94) !important;
+    border-color: rgba(0, 240, 255, 0.25) !important;
+    border-radius: 9px !important;
+    color: #E6F1FF !important;
+}
+
+[data-baseweb="select"] > div:focus-within,
+[data-baseweb="input"] > div:focus-within {
+    border-color: #00F0FF !important;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.28) !important;
+}
+
+[data-testid="stExpander"] {
+    background: rgba(7, 11, 24, 0.82) !important;
+    border: 1px solid rgba(0, 240, 255, 0.20) !important;
+    border-radius: 10px !important;
+}
+
+/* Typography */
+h1, h2, h3, .sx-display {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    letter-spacing: -0.015em;
+    color: #F8FAFC !important;
+}
+
+.sx-mono {
+    font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #03050D 0%, #060A19 60%, #040712 100%) !important;
+    border-right: 1px solid rgba(0, 240, 255, 0.22) !important;
+    box-shadow: 4px 0 24px rgba(0, 240, 255, 0.05);
+}
+
+[data-testid="stSidebar"] .block-container {
+    padding-top: 1rem !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+}
+
+.sx-brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(157, 78, 221, 0.10) 60%, rgba(255, 46, 147, 0.10));
+    border: 1px solid rgba(0, 240, 255, 0.36);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 240, 255, 0.10);
+    margin-bottom: 12px;
+}
+
+.sx-brand-title {
+    font-size: 1.16rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    background: linear-gradient(90deg, #FFFFFF 0%, #00F0FF 65%, #FF2E93 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+}
+
+.sx-brand-sub {
+    font-size: 0.68rem;
+    color: #94A3B8;
+    margin-top: 3px;
+    letter-spacing: 0.03em;
+}
+
+.sx-nav-group {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #00F0FF;
+    opacity: 0.72;
+    margin: 12px 4px 5px 4px;
+    text-transform: uppercase;
+}
+
+/* Sidebar navigation buttons */
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    border-radius: 9px !important;
+    padding: 0.50rem 0.78rem !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #CBD5E1 !important;
+    transition: all 0.15s ease !important;
+    margin-bottom: 2px !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: rgba(0, 240, 255, 0.09) !important;
+    border-color: rgba(0, 240, 255, 0.30) !important;
+    color: #FFFFFF !important;
+    transform: translateX(3px);
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.20) 0%, rgba(157, 78, 221, 0.16) 75%, rgba(255, 46, 147, 0.12) 100%) !important;
+    border: 1px solid rgba(0, 240, 255, 0.55) !important;
+    border-left: 3px solid #00F0FF !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.18) !important;
+}
+
+/* Persistent Top Navigation Bar */
+.sx-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(6, 11, 26, 0.94), rgba(11, 14, 34, 0.92));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.50), 0 0 24px rgba(0, 240, 255, 0.07);
+    margin-bottom: 14px;
+}
+
+.sx-topbar-left, .sx-topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.sx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: rgba(10, 16, 34, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #E6F1FF;
+}
+
+.sx-chip-cyan {
+    border-color: rgba(0, 240, 255, 0.48);
+    background: rgba(0, 240, 255, 0.10);
+    color: #67F8FF;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.12);
+}
+
+.sx-chip-violet {
+    border-color: rgba(157, 78, 221, 0.48);
+    background: rgba(157, 78, 221, 0.14);
+    color: #D8B4FE;
+}
+
+.sx-chip-amber {
+    border-color: rgba(255, 184, 0, 0.48);
+    background: rgba(255, 184, 0, 0.12);
+    color: #FDE047;
+}
+
+/* Animated Neon Status Pulse */
+.sx-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.sx-pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0.6;
+    animation: sxPulse 2.0s infinite ease-out;
+}
+
+@keyframes sxPulse {
+    0% { transform: scale(0.9); opacity: 0.75; }
+    70% { transform: scale(1.75); opacity: 0; }
+    100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* Glassmorphism Panels & Cyberpunk KPI Cards */
+.sx-panel {
+    background: var(--sx-bg-panel);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--sx-border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    margin-bottom: 12px;
+}
+
+.sx-panel:hover {
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 20px rgba(0, 240, 255, 0.10);
+}
+
+.sx-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.sx-kpi-card {
+    background: linear-gradient(155deg, rgba(10, 17, 36, 0.92) 0%, rgba(5, 9, 20, 0.96) 100%);
+    border: 1px solid rgba(0, 240, 255, 0.24);
+    border-radius: 12px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    margin-bottom: 0;
+}
+
+.sx-kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00F0FF 0%, #9D4EDD 55%, #FF2E93 100%);
+    opacity: 0.9;
+}
+
+.sx-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 240, 255, 0.58);
+    box-shadow: 0 10px 26px rgba(0, 240, 255, 0.14), 0 0 16px rgba(255, 46, 147, 0.08);
+}
+
+.sx-inline-code {
+    font-family: 'Cascadia Code', ui-monospace, monospace;
+    font-size: 0.78em;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.34);
+    color: #67F8FF;
+}
+
+.sx-kpi-label {
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #94A3B8;
+    margin-bottom: 6px;
+}
+
+.sx-kpi-value {
+    font-size: 1.72rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+    line-height: 1.1;
+}
+
+.sx-kpi-delta {
+    font-size: 0.74rem;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* Badges */
+.sx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sx-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px currentColor;
+}
+
+/* Section Headers */
+.sx-section-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #F8FAFC;
+    margin: 2px 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sx-page-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 4px 2px 13px 2px;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+    margin-bottom: 15px;
+}
+
+.sx-page-title {
+    font-size: 1.62rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: linear-gradient(90deg, #FFFFFF 0%, #67F8FF 70%, #FF6BB5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.sx-page-subtitle {
+    font-size: 0.85rem;
+    color: #94A3B8;
+    margin-top: 3px;
+}
+
+/* Guardrail Banners */
+.sx-guardrail-banner {
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(157, 78, 221, 0.48);
+    background: linear-gradient(90deg, rgba(157, 78, 221, 0.14), rgba(0, 240, 255, 0.06));
+    color: #E9D5FF;
+    font-size: 0.83rem;
+    margin-bottom: 14px;
+}
+
+.sx-sim-banner {
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 46, 147, 0.52);
+    background: linear-gradient(90deg, rgba(255, 46, 147, 0.14), rgba(255, 184, 0, 0.08));
+    color: #FDE68A;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* Timeline Stepper */
+.sx-pipeline {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(110px, 1fr));
+    gap: 8px;
+    margin: 10px 0 14px 0;
+}
+
+@media (max-width: 1100px) {
+    .sx-pipeline {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.sx-stage {
+    padding: 10px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(8, 13, 28, 0.86);
+    font-size: 0.77rem;
+}
+
+.sx-stage-completed {
+    border-color: rgba(0, 255, 157, 0.48);
+    background: rgba(0, 255, 157, 0.09);
+}
+
+.sx-stage-active {
+    border-color: rgba(0, 240, 255, 0.65);
+    background: rgba(0, 240, 255, 0.12);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+}
+
+.sx-stage-rejected {
+    border-color: rgba(255, 42, 95, 0.52);
+    background: rgba(255, 42, 95, 0.10);
+}
+
+/* Action Buttons inside main canvas */
+.main .stButton > button[kind="primary"],
+[data-testid="stMain"] .stButton > button[kind="primary"],
+[data-testid="stMain"] .stDownloadButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #00D2FF 0%, #6366F1 55%, #FF2E93 100%) !important;
+    border: 1px solid rgba(0, 240, 255, 0.60) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.25), 0 0 14px rgba(255, 46, 147, 0.18) !important;
+    transition: all 0.16s ease !important;
+}
+
+.main .stButton > button[kind="primary"]:hover,
+[data-testid="stMain"] .stButton > button[kind="primary"]:hover,
+[data-testid="stMain"] .stDownloadButton > button[kind="primary"]:hover {
+    filter: brightness(1.10);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 26px rgba(0, 240, 255, 0.36), 0 0 18px rgba(255, 46, 147, 0.28) !important;
+}
+
+.main .stButton > button[kind="secondary"],
+[data-testid="stMain"] .stButton > button[kind="secondary"],
+[data-testid="stMain"] .stDownloadButton > button[kind="secondary"],
+[data-testid="stMain"] [data-testid="stPopover"] > button {
+    background: rgba(9, 14, 30, 0.90) !important;
+    border: 1px solid rgba(0, 240, 255, 0.28) !important;
+    color: #E6F1FF !important;
+    border-radius: 9px !important;
+    transition: all 0.15s ease !important;
+}
+
+.main .stButton > button[kind="secondary"]:hover,
+[data-testid="stMain"] .stButton > button[kind="secondary"]:hover,
+[data-testid="stMain"] .stDownloadButton > button[kind="secondary"]:hover,
+[data-testid="stMain"] [data-testid="stPopover"] > button:hover {
+    border-color: #00F0FF !important;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.22) !important;
+    color: #FFFFFF !important;
+}
+
+/* Tables & DataFrames */
+[data-testid="stDataFrame"] {
+    border: 1px solid rgba(0, 240, 255, 0.22) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background: rgba(6, 11, 24, 0.85);
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.22);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px !important;
+    color: #94A3B8 !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.16), rgba(255, 46, 147, 0.12)) !important;
+    color: #00F0FF !important;
+}
